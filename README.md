@@ -6,6 +6,24 @@ An MMC snap-in for Windows Server DNS that puts **Split DNS** (DNS policies) int
 
 Windows Server 2016+ DNS can give different clients different answers for the same name, using zone scopes, client subnets and query resolution policies. The standard `dnsmgmt.msc` console does not show any of these objects; they exist only in PowerShell. This snap-in shows them in the MMC tree, lets you edit them in dialogs, and checks that every DNS server of a zone answers the same way.
 
+## Screenshots
+
+Zones with their Split DNS state:
+
+![Forward lookup zones](docs/screenshots/zones.png)
+
+Query resolution policies of a zone, and the policy editor:
+
+![Zone query policies](docs/screenshots/policies.png)
+
+![Policy editor](docs/screenshots/policy-editor.png)
+
+DNS server audit:
+
+![DNS server audit](docs/screenshots/audit.png)
+
+The names and addresses in the screenshots are examples.
+
 ## Features
 
 **Split DNS**
@@ -54,7 +72,26 @@ The interface and the built-in help (F1) are available in English and Russian; t
 - WinRM (TCP 5985) reachable from the MMC computer. The snap-in connects by DNS name with Kerberos, so the computers must be in trusted AD domains. Connecting by IP address does not work.
 - Reading needs WinRM access and read rights on DNS. Any change needs DnsAdmins or Domain Admins membership, or delegated rights on the zones.
 
-## Build
+## Install
+
+1. Download the zip from [Releases](https://github.com/salavec7-art/split-dns-mmc/releases/latest) and extract it.
+2. Close all MMC windows.
+3. In a 64-bit Windows PowerShell **as administrator**, from the extracted folder:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1
+   ```
+
+   The script checks the DLL against `SHA256SUMS.txt`, copies it to `%ProgramFiles%\SplitDns` and registers it for 64-bit MMC.
+4. Open `mmc.exe`, press **Ctrl+M**, add **Split DNS**, select the **Split DNS** node and click **Connect**.
+
+**Update:** close all MMC windows and run `Install.ps1` from the new package; it replaces the previous version. Saved connections are kept.
+
+**Uninstall:** close all MMC windows and run `Uninstall.ps1` as administrator.
+
+`DcLocatorCheck.ps1` in the package is an optional read-only script for a computer in a branch office: it shows the AD site of the computer, which DC the locator picks, the site and domain SRV records, and whether the DC ports are reachable. It needs no administrator rights.
+
+## Build from source
 
 No Visual Studio is needed: the build uses `csc.exe` from .NET Framework 4.x and the MMC 3.0 assembly from the GAC.
 
@@ -62,28 +99,7 @@ No Visual Studio is needed: the build uses `csc.exe` from .NET Framework 4.x and
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
 ```
 
-The result is `build\SplitDnsSnapIn.dll`. The PowerShell scripts and the help are embedded in the DLL.
-
-## Install
-
-Run in a 64-bit Windows PowerShell **as administrator**:
-
-```powershell
-$installer = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe'
-& $installer (Resolve-Path .\build\SplitDnsSnapIn.dll).Path
-```
-
-Then open `mmc.exe`, press **Ctrl+M**, add **Split DNS**, select the **Split DNS** node and click **Connect**.
-
-To update, close all MMC windows, rebuild and register the new DLL the same way.
-
-## Uninstall
-
-Close all MMC windows, then run as administrator:
-
-```powershell
-& $installer /u (Resolve-Path .\build\SplitDnsSnapIn.dll).Path
-```
+The result is `build\SplitDnsSnapIn.dll`; the PowerShell scripts and the help are embedded in it. To install your build, copy `installer\Install.ps1` next to the DLL and run it as described above.
 
 ## Tests
 

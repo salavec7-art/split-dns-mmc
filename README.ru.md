@@ -4,6 +4,20 @@
 
 Прототип для управления split-DNS на Windows Server 2019. Для чтения и изменения конфигурации используется штатный модуль Windows PowerShell `DnsServer`.
 
+![Зоны прямого просмотра](docs/screenshots/zones.png)
+
+Другие снимки экрана и полный список возможностей — в [английском README](README.md). Имена и адреса на снимках условные.
+
+## Готовый установщик
+
+Скачайте zip из [Releases](https://github.com/salavec7-art/split-dns-mmc/releases/latest) и распакуйте. Закройте все окна MMC и в 64-битной Windows PowerShell **от имени администратора** выполните из распакованной папки:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1
+```
+
+Обновление — так же, `Install.ps1` из нового пакета заменяет прежнюю версию. Удаление — `Uninstall.ps1` от имени администратора.
+
 ## Сборка и запуск
 
 На компьютере с 64-битной MMC и Windows PowerShell 5.1 запустите из каталога проекта:
