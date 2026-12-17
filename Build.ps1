@@ -2,6 +2,7 @@
 param([string]$OutputDirectory = (Join-Path $PSScriptRoot 'build'))
 
 $ErrorActionPreference = 'Stop'
+$src = Join-Path $PSScriptRoot 'src'
 if (-not [Environment]::Is64BitProcess -or $PSVersionTable.PSEdition -ne 'Desktop') {
     throw 'Use 64-bit Windows PowerShell 5.1 (powershell.exe).'
 }
@@ -14,30 +15,30 @@ if (-not $mmc) { throw 'The MMC 3.0 managed assembly was not found.' }
 $automation = [System.Management.Automation.PowerShell].Assembly.Location
 $output = New-Item -ItemType Directory -Force -Path $OutputDirectory
 $assembly = Join-Path $output.FullName 'SplitDnsSnapIn.dll'
-$source = Join-Path $PSScriptRoot 'SplitDnsSnapIn.cs'
-$editor = Join-Path $PSScriptRoot 'PolicyEditor.cs'
-$theme = Join-Path $PSScriptRoot 'DnsTheme.cs'
-$icons = Join-Path $PSScriptRoot 'DnsIcons.cs'
-$text = Join-Path $PSScriptRoot 'DnsText.cs'
-$setup = Join-Path $PSScriptRoot 'SplitSetupWizard.cs'
-$ad = Join-Path $PSScriptRoot 'AdReplication.cs'
-$adBatch = Join-Path $PSScriptRoot 'AdBatchDialog.cs'
-$zoneProperties = Join-Path $PSScriptRoot 'ZonePropertiesDialog.cs'
-$zoneMove = Join-Path $PSScriptRoot 'ZoneMoveDialog.cs'
-$dnsAudit = Join-Path $PSScriptRoot 'DnsAuditDialog.cs'
-$responseProbe = Join-Path $PSScriptRoot 'DnsResponseProbe.cs'
-$dcCleanup = Join-Path $PSScriptRoot 'DcCleanupDialog.cs'
-$russian = Join-Path $PSScriptRoot 'DnsText.ru.txt'
-$replication = Join-Path $PSScriptRoot 'ReplicationDetailsDialog.cs'
-$deployment = Join-Path $PSScriptRoot 'PolicyDeploymentDialog.cs'
-$settingHelp = Join-Path $PSScriptRoot 'DnsSettingHelp.cs'
-$dnsSec = Join-Path $PSScriptRoot 'DnsSecDialog.cs'
-$transfer = Join-Path $PSScriptRoot 'TransferPolicyDialog.cs'
-$journal = Join-Path $PSScriptRoot 'JournalDialog.cs'
-$replace = Join-Path $PSScriptRoot 'ReplaceDialog.cs'
-$helpSource = Join-Path $PSScriptRoot 'DnsHelp.cs'
+$source = Join-Path $src 'SplitDnsSnapIn.cs'
+$editor = Join-Path $src 'PolicyEditor.cs'
+$theme = Join-Path $src 'DnsTheme.cs'
+$icons = Join-Path $src 'DnsIcons.cs'
+$text = Join-Path $src 'DnsText.cs'
+$setup = Join-Path $src 'SplitSetupWizard.cs'
+$ad = Join-Path $src 'AdReplication.cs'
+$adBatch = Join-Path $src 'AdBatchDialog.cs'
+$zoneProperties = Join-Path $src 'ZonePropertiesDialog.cs'
+$zoneMove = Join-Path $src 'ZoneMoveDialog.cs'
+$dnsAudit = Join-Path $src 'DnsAuditDialog.cs'
+$responseProbe = Join-Path $src 'DnsResponseProbe.cs'
+$dcCleanup = Join-Path $src 'DcCleanupDialog.cs'
+$russian = Join-Path $src 'DnsText.ru.txt'
+$replication = Join-Path $src 'ReplicationDetailsDialog.cs'
+$deployment = Join-Path $src 'PolicyDeploymentDialog.cs'
+$settingHelp = Join-Path $src 'DnsSettingHelp.cs'
+$dnsSec = Join-Path $src 'DnsSecDialog.cs'
+$transfer = Join-Path $src 'TransferPolicyDialog.cs'
+$journal = Join-Path $src 'JournalDialog.cs'
+$replace = Join-Path $src 'ReplaceDialog.cs'
+$helpSource = Join-Path $src 'DnsHelp.cs'
 $helpBundle = Join-Path $output.FullName 'Help.bundle'
-$helpRoot = Join-Path $PSScriptRoot 'Help'
+$helpRoot = Join-Path $src 'Help'
 $helpText = New-Object System.Text.StringBuilder
 $helpFiles = @(Get-Item -LiteralPath (Join-Path $helpRoot 'toc.json')) + @(Get-ChildItem -LiteralPath $helpRoot -Recurse -Filter '*.md' | Sort-Object FullName)
 foreach ($file in $helpFiles) {
@@ -46,19 +47,19 @@ foreach ($file in $helpFiles) {
 }
 [IO.File]::WriteAllText($helpBundle, $helpText.ToString(), [Text.UTF8Encoding]::new($false))
 $query = Join-Path $output.FullName 'Read-Dns.bundle.ps1'
-$querySource = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Read-Dns.ps1'))
+$querySource = [IO.File]::ReadAllText((Join-Path $src 'Read-Dns.ps1'))
 $moduleStart = '# BEGIN DNS MODULES'
 $moduleEnd = '# END DNS MODULES'
 $start = $querySource.IndexOf($moduleStart, [StringComparison]::Ordinal)
 $end = $querySource.IndexOf($moduleEnd, [StringComparison]::Ordinal)
 if ($start -lt 0 -or $end -le $start) { throw 'DNS PowerShell module markers are missing.' }
 $fragments = foreach ($module in @('DnsCommon','DnsPolicies','DnsReplication','DnsZoneProperties','DnsAudit','DnsSec','DnsTransfer','DnsJournal','DnsReplace','DnsMaintenance','DnsDcCleanup','DnsAdMetadata')) {
-    [IO.File]::ReadAllText((Join-Path $PSScriptRoot "$module.ps1"))
+    [IO.File]::ReadAllText((Join-Path $src "$module.ps1"))
 }
 $bundled = $querySource.Substring(0, $start) + ($fragments -join [Environment]::NewLine) + $querySource.Substring($end + $moduleEnd.Length)
 [IO.File]::WriteAllText($query, $bundled, [Text.UTF8Encoding]::new($true))
-$smallIcon = Join-Path $PSScriptRoot 'split-dns-16.png'
-$largeIcon = Join-Path $PSScriptRoot 'split-dns-32.png'
+$smallIcon = Join-Path $src 'split-dns-16.png'
+$largeIcon = Join-Path $src 'split-dns-32.png'
 
 & (Join-Path $framework 'csc.exe') /nologo /target:library /platform:x64 /warnaserror `
     "/out:$assembly" "/reference:$($mmc.FullName)" "/reference:$automation" `
