@@ -1,0 +1,661 @@
+{
+  "version": 1,
+  "languageRule": "Same as DnsText: CurrentUICulture.TwoLetterISOLanguageName; folder Help/<lang>/ if present, else Help/en/.",
+  "languages": [
+    "ru",
+    "en"
+  ],
+  "home": "home",
+  "topics": [
+    {
+      "id": "home",
+      "section": "00-start",
+      "file": "00-start/index.md",
+      "title": {
+        "ru": "Справка оснастки Split DNS",
+        "en": "Split DNS snap-in help"
+      },
+      "form": null
+    },
+    {
+      "id": "about",
+      "section": "00-start",
+      "file": "00-start/01-about.md",
+      "title": {
+        "ru": "Что такое оснастка Split DNS",
+        "en": "What the Split DNS snap-in is"
+      },
+      "form": null
+    },
+    {
+      "id": "requirements",
+      "section": "00-start",
+      "file": "00-start/02-requirements.md",
+      "title": {
+        "ru": "Требования и права",
+        "en": "Requirements and permissions"
+      },
+      "form": null
+    },
+    {
+      "id": "install",
+      "section": "00-start",
+      "file": "00-start/03-install.md",
+      "title": {
+        "ru": "Установка, обновление и удаление",
+        "en": "Install, update and remove"
+      },
+      "form": null
+    },
+    {
+      "id": "connect",
+      "section": "00-start",
+      "file": "00-start/04-connect.md",
+      "title": {
+        "ru": "Подключение к DNS-серверу",
+        "en": "Connecting to a DNS server"
+      },
+      "form": "ConnectionDialog"
+    },
+    {
+      "id": "saved-connections",
+      "section": "00-start",
+      "file": "00-start/05-saved-connections.md",
+      "title": {
+        "ru": "Сохранённые подключения",
+        "en": "Saved connections"
+      },
+      "form": "DnsBrowser"
+    },
+    {
+      "id": "ui-overview",
+      "section": "00-start",
+      "file": "00-start/06-ui-overview.md",
+      "title": {
+        "ru": "Окно оснастки и навигация",
+        "en": "Snap-in window and navigation"
+      },
+      "form": "DnsBrowser"
+    },
+    {
+      "id": "status-guide",
+      "section": "00-start",
+      "file": "00-start/07-status-guide.md",
+      "title": {
+        "ru": "Состояния и цвета",
+        "en": "Statuses and colours"
+      },
+      "form": null
+    },
+    {
+      "id": "zones",
+      "section": "10-zones",
+      "file": "10-zones/index.md",
+      "title": {
+        "ru": "Зоны и записи",
+        "en": "Zones and records"
+      },
+      "form": null
+    },
+    {
+      "id": "zone-lists",
+      "section": "10-zones",
+      "file": "10-zones/01-zone-lists.md",
+      "title": {
+        "ru": "Зоны прямого и обратного просмотра",
+        "en": "Forward and reverse lookup zones"
+      },
+      "form": "DnsBrowser"
+    },
+    {
+      "id": "zone-add-delete",
+      "section": "10-zones",
+      "file": "10-zones/02-zone-add-delete.md",
+      "title": {
+        "ru": "Добавление и удаление зоны",
+        "en": "Adding and deleting a zone"
+      },
+      "form": null
+    },
+    {
+      "id": "zone-properties",
+      "section": "10-zones",
+      "file": "10-zones/03-zone-properties.md",
+      "title": {
+        "ru": "Свойства зоны",
+        "en": "Zone properties"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-general",
+      "section": "10-zones",
+      "file": "10-zones/03-01-general.md",
+      "title": {
+        "ru": "Свойства зоны: Общие",
+        "en": "Zone properties: General"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-storage",
+      "section": "10-zones",
+      "file": "10-zones/03-02-type-storage.md",
+      "title": {
+        "ru": "Свойства зоны: Тип и хранение зоны",
+        "en": "Zone properties: Type and storage"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-soa",
+      "section": "10-zones",
+      "file": "10-zones/03-03-soa.md",
+      "title": {
+        "ru": "Свойства зоны: Начальная запись зоны (SOA)",
+        "en": "Zone properties: Start of Authority (SOA)"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-ns",
+      "section": "10-zones",
+      "file": "10-zones/03-04-name-servers.md",
+      "title": {
+        "ru": "Свойства зоны: Серверы имён",
+        "en": "Zone properties: Name Servers"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-transfers",
+      "section": "10-zones",
+      "file": "10-zones/03-05-zone-transfers.md",
+      "title": {
+        "ru": "Свойства зоны: Передача зоны",
+        "en": "Zone properties: Zone Transfers"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-wins",
+      "section": "10-zones",
+      "file": "10-zones/03-06-wins.md",
+      "title": {
+        "ru": "Свойства зоны: WINS",
+        "en": "Zone properties: WINS"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "zone-properties-aging",
+      "section": "10-zones",
+      "file": "10-zones/03-07-aging.md",
+      "title": {
+        "ru": "Свойства зоны: Устаревание записей",
+        "en": "Zone properties: Aging"
+      },
+      "form": "ZonePropertiesDialog"
+    },
+    {
+      "id": "records",
+      "section": "10-zones",
+      "file": "10-zones/04-records.md",
+      "title": {
+        "ru": "Записи: создание, изменение, удаление",
+        "en": "Records: create, edit, delete"
+      },
+      "form": "DnsBrowser"
+    },
+    {
+      "id": "record-types",
+      "section": "10-zones",
+      "file": "10-zones/05-record-types.md",
+      "title": {
+        "ru": "Поддерживаемые типы записей",
+        "en": "Supported record types"
+      },
+      "form": null
+    },
+    {
+      "id": "a-ptr",
+      "section": "10-zones",
+      "file": "10-zones/06-a-ptr.md",
+      "title": {
+        "ru": "Записи A и PTR: создание и проверка соответствия",
+        "en": "A and PTR records: creation and consistency"
+      },
+      "form": null
+    },
+    {
+      "id": "delegation",
+      "section": "10-zones",
+      "file": "10-zones/07-delegation.md",
+      "title": {
+        "ru": "Делегирование DNS",
+        "en": "DNS delegation"
+      },
+      "form": null
+    },
+    {
+      "id": "ad-permissions",
+      "section": "10-zones",
+      "file": "10-zones/08-ad-permissions.md",
+      "title": {
+        "ru": "Права записи в AD",
+        "en": "AD record permissions"
+      },
+      "form": null
+    },
+    {
+      "id": "zone-move",
+      "section": "10-zones",
+      "file": "10-zones/09-zone-move.md",
+      "title": {
+        "ru": "Перенос зоны между разделами AD",
+        "en": "Moving a zone between AD partitions"
+      },
+      "form": "ZoneMoveDialog"
+    },
+    {
+      "id": "backup",
+      "section": "10-zones",
+      "file": "10-zones/10-backup.md",
+      "title": {
+        "ru": "Резервная копия зоны",
+        "en": "Zone backup"
+      },
+      "form": null
+    },
+    {
+      "id": "csv",
+      "section": "10-zones",
+      "file": "10-zones/11-csv.md",
+      "title": {
+        "ru": "Выгрузка и импорт записей в CSV",
+        "en": "Exporting and importing records as CSV"
+      },
+      "form": null
+    },
+    {
+      "id": "search",
+      "section": "10-zones",
+      "file": "10-zones/12-search.md",
+      "title": {
+        "ru": "Поиск по всем зонам",
+        "en": "Search all zones"
+      },
+      "form": null
+    },
+    {
+      "id": "split",
+      "section": "20-split",
+      "file": "20-split/index.md",
+      "title": {
+        "ru": "Split DNS",
+        "en": "Split DNS"
+      },
+      "form": null
+    },
+    {
+      "id": "split-concepts",
+      "section": "20-split",
+      "file": "20-split/01-concepts.md",
+      "title": {
+        "ru": "Как работает Split DNS: области, сети, политики",
+        "en": "How Split DNS works: scopes, networks, policies"
+      },
+      "form": null
+    },
+    {
+      "id": "split-wizard",
+      "section": "20-split",
+      "file": "20-split/02-wizard.md",
+      "title": {
+        "ru": "Мастер настройки Split DNS",
+        "en": "Split DNS setup wizard"
+      },
+      "form": "SplitSetupWizard"
+    },
+    {
+      "id": "zone-scopes",
+      "section": "20-split",
+      "file": "20-split/03-zone-scopes.md",
+      "title": {
+        "ru": "Области зон",
+        "en": "Zone Scopes"
+      },
+      "form": null
+    },
+    {
+      "id": "client-networks",
+      "section": "20-split",
+      "file": "20-split/04-client-networks.md",
+      "title": {
+        "ru": "Клиентские сети",
+        "en": "Client networks"
+      },
+      "form": "ClientNetworkPicker"
+    },
+    {
+      "id": "policies",
+      "section": "20-split",
+      "file": "20-split/05-policies.md",
+      "title": {
+        "ru": "Политики запросов сервера и зоны",
+        "en": "Server and zone query policies"
+      },
+      "form": "PolicyEditor"
+    },
+    {
+      "id": "policy-criteria",
+      "section": "20-split",
+      "file": "20-split/06-policy-criteria.md",
+      "title": {
+        "ru": "Критерии политики, время суток, значения",
+        "en": "Policy criteria, time of day, values"
+      },
+      "form": "PolicyValuePicker"
+    },
+    {
+      "id": "policy-simulator",
+      "section": "20-split",
+      "file": "20-split/07-policy-simulator.md",
+      "title": {
+        "ru": "Симулятор политик DNS",
+        "en": "DNS policy simulator"
+      },
+      "form": null
+    },
+    {
+      "id": "response-table",
+      "section": "20-split",
+      "file": "20-split/08-response-table.md",
+      "title": {
+        "ru": "Таблица ответов DNS",
+        "en": "DNS response table"
+      },
+      "form": null
+    },
+    {
+      "id": "ns-sync",
+      "section": "20-split",
+      "file": "20-split/09-ns-sync.md",
+      "title": {
+        "ru": "Перенос Split DNS на другие NS: проверка, копирование, синхронизация",
+        "en": "Copying Split DNS to other NS: check, copy, synchronize"
+      },
+      "form": "PolicyDeploymentDialog"
+    },
+    {
+      "id": "replication",
+      "section": "30-replication",
+      "file": "30-replication/index.md",
+      "title": {
+        "ru": "Репликация и согласованность копий",
+        "en": "Replication and copy consistency"
+      },
+      "form": null
+    },
+    {
+      "id": "zone-on-ns",
+      "section": "30-replication",
+      "file": "30-replication/01-zone-on-ns.md",
+      "title": {
+        "ru": "Проверка зоны на NS-серверах",
+        "en": "Check zone on NS servers"
+      },
+      "form": null
+    },
+    {
+      "id": "compare-records",
+      "section": "30-replication",
+      "file": "30-replication/02-compare-records.md",
+      "title": {
+        "ru": "Сравнение записей между серверами",
+        "en": "Comparing records between servers"
+      },
+      "form": "ReplicationDetailsDialog"
+    },
+    {
+      "id": "ad-replication",
+      "section": "30-replication",
+      "file": "30-replication/03-ad-replication.md",
+      "title": {
+        "ru": "Репликация зон AD по контроллерам",
+        "en": "AD zone replication across controllers"
+      },
+      "form": "AdBatchDialog"
+    },
+    {
+      "id": "server-overview",
+      "section": "30-replication",
+      "file": "30-replication/04-server-overview.md",
+      "title": {
+        "ru": "Сводка по DNS-серверам",
+        "en": "DNS server overview"
+      },
+      "form": null
+    },
+    {
+      "id": "split-brain",
+      "section": "30-replication",
+      "file": "30-replication/05-split-brain.md",
+      "title": {
+        "ru": "Раздвоение зоны и устаревшие копии: как найти и исправить",
+        "en": "Split-brain zones and stale copies: finding and fixing"
+      },
+      "form": null
+    },
+    {
+      "id": "audit",
+      "section": "40-audit",
+      "file": "40-audit/index.md",
+      "title": {
+        "ru": "Аудит DNS",
+        "en": "DNS audit"
+      },
+      "form": null
+    },
+    {
+      "id": "audit-run",
+      "section": "40-audit",
+      "file": "40-audit/01-run.md",
+      "title": {
+        "ru": "Аудит DNS-сервера: запуск и параметры",
+        "en": "DNS server audit: running and options"
+      },
+      "form": "DnsAuditDialog"
+    },
+    {
+      "id": "audit-results",
+      "section": "40-audit",
+      "file": "40-audit/02-results.md",
+      "title": {
+        "ru": "Результаты аудита, фильтры и выгрузка в CSV",
+        "en": "Audit results, filters and CSV export"
+      },
+      "form": "DnsAuditDialog"
+    },
+    {
+      "id": "audit-checks",
+      "section": "40-audit",
+      "file": "40-audit/03-checks.md",
+      "title": {
+        "ru": "Справочник проверок аудита",
+        "en": "Audit check reference"
+      },
+      "form": "DnsAuditDialog"
+    },
+    {
+      "id": "audit-severity",
+      "section": "40-audit",
+      "file": "40-audit/04-severity.md",
+      "title": {
+        "ru": "Уровни важности",
+        "en": "Severity levels"
+      },
+      "form": null
+    },
+    {
+      "id": "maintenance",
+      "section": "50-maintenance",
+      "file": "50-maintenance/index.md",
+      "title": {
+        "ru": "Обслуживание DNS-сервера",
+        "en": "DNS server maintenance"
+      },
+      "form": null
+    },
+    {
+      "id": "server-settings",
+      "section": "50-maintenance",
+      "file": "50-maintenance/01-server-settings.md",
+      "title": {
+        "ru": "Настройки DNS-сервера",
+        "en": "DNS server settings"
+      },
+      "form": null
+    },
+    {
+      "id": "forwarders",
+      "section": "50-maintenance",
+      "file": "50-maintenance/02-forwarders.md",
+      "title": {
+        "ru": "Пересылка и условная пересылка",
+        "en": "Forwarders and conditional forwarders"
+      },
+      "form": null
+    },
+    {
+      "id": "root-hints-recursion",
+      "section": "50-maintenance",
+      "file": "50-maintenance/03-root-hints-recursion.md",
+      "title": {
+        "ru": "Корневые подсказки, рекурсия и кэш",
+        "en": "Root hints, recursion and cache"
+      },
+      "form": null
+    },
+    {
+      "id": "rrl-gqbl",
+      "section": "50-maintenance",
+      "file": "50-maintenance/04-rrl-gqbl.md",
+      "title": {
+        "ru": "Ограничение частоты ответов и глобальный список блокировки",
+        "en": "Response rate limiting and global query block list"
+      },
+      "form": null
+    },
+    {
+      "id": "dc-forwarding",
+      "section": "50-maintenance",
+      "file": "50-maintenance/05-dc-forwarding.md",
+      "title": {
+        "ru": "Проверка пересылки с контроллеров AD",
+        "en": "Checking forwarding from domain controllers"
+      },
+      "form": null
+    },
+    {
+      "id": "scavenging",
+      "section": "50-maintenance",
+      "file": "50-maintenance/06-scavenging.md",
+      "title": {
+        "ru": "Устаревание и очистка записей, предпросмотр очистки",
+        "en": "Aging, scavenging and scavenging preview"
+      },
+      "form": null
+    },
+    {
+      "id": "event-logs",
+      "section": "50-maintenance",
+      "file": "50-maintenance/07-event-logs.md",
+      "title": {
+        "ru": "Журналы DNS",
+        "en": "DNS event logs"
+      },
+      "form": null
+    },
+    {
+      "id": "cache-lookup",
+      "section": "50-maintenance",
+      "file": "50-maintenance/08-cache-lookup.md",
+      "title": {
+        "ru": "Поиск имени в кэше DNS",
+        "en": "Finding a name in the DNS cache"
+      },
+      "form": null
+    },
+    {
+      "id": "dc-cleanup",
+      "section": "50-maintenance",
+      "file": "50-maintenance/09-dc-cleanup.md",
+      "title": {
+        "ru": "Очистка после списанного контроллера домена",
+        "en": "Cleanup after a retired domain controller"
+      },
+      "form": "DcCleanupDialog"
+    },
+    {
+      "id": "dc-cleanup-rollback",
+      "section": "50-maintenance",
+      "file": "50-maintenance/10-dc-cleanup-rollback.md",
+      "title": {
+        "ru": "Откат очистки по резервной копии",
+        "en": "Rolling back a cleanup from its backup"
+      },
+      "form": "DcCleanupDialog"
+    },
+    {
+      "id": "reference",
+      "section": "90-reference",
+      "file": "90-reference/index.md",
+      "title": {
+        "ru": "Справочник",
+        "en": "Reference"
+      },
+      "form": null
+    },
+    {
+      "id": "limitations",
+      "section": "90-reference",
+      "file": "90-reference/01-limitations.md",
+      "title": {
+        "ru": "Известные ограничения",
+        "en": "Known limitations"
+      },
+      "form": null
+    },
+    {
+      "id": "troubleshooting",
+      "section": "90-reference",
+      "file": "90-reference/02-troubleshooting.md",
+      "title": {
+        "ru": "Устранение неполадок",
+        "en": "Troubleshooting"
+      },
+      "form": null
+    },
+    {
+      "id": "remoting",
+      "section": "90-reference",
+      "file": "90-reference/03-remoting.md",
+      "title": {
+        "ru": "Удалённые операции: WinRM и Kerberos",
+        "en": "Remote operations: WinRM and Kerberos"
+      },
+      "form": null
+    },
+    {
+      "id": "glossary",
+      "section": "90-reference",
+      "file": "90-reference/04-glossary.md",
+      "title": {
+        "ru": "Глоссарий",
+        "en": "Glossary"
+      },
+      "form": null
+    }
+  ]
+}
